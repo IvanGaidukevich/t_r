@@ -1,7 +1,6 @@
 from db import Base, engine, SessionLocal
 from model import ShoppingItem
-from crud import create_shopping_item, get_all_shopping_items, update_shopping_item_purchased, delete_shopping_item
-
+import crud
 db = SessionLocal()
 
 def init_db():
@@ -14,9 +13,11 @@ init_db()
 
 # update_shopping_item_purchased(db, 1)
 
-delete_shopping_item(db, 2)
+# delete_shopping_item(db, 2)
 
-items = get_all_shopping_items(db)
+# items = crud.search_shopping_items_eq_name(db, "Milk")
+# items = crud.search_shopping_items_part_name(db, "Milk")
+items = crud.filter_quantity_shopping_items(db, 2, 100000000, reverse=False)
 
 print("----------------------------------------------------")
 for item in items:
